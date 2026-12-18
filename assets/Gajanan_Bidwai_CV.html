@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Gajanan Bidwai — CV</title>
+<style>
+  @page {
+    size: A4;
+    margin: 0;
+  }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  html, body {
+    width: 210mm;
+    height: 297mm;
+    font-family: 'Segoe UI', Calibri, Arial, Helvetica, sans-serif;
+    color: #1e293b;
+    background: #ffffff;
+    font-size: 8.65pt;
+    line-height: 1.24;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .page {
+    width: 210mm;
+    height: 297mm;
+    padding: 8.5mm 12mm 8mm 12mm;
+    background: #ffffff;
+    overflow: hidden;
+  }
+  a {
+    color: #1d4ed8;
+    text-decoration: none;
+  }
+  a:hover {
+    text-decoration: underline;
+  }
+
+  /* Header */
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding-bottom: 4.5pt;
+    border-bottom: 1.6pt solid #1e3a8a;
+    margin-bottom: 5.5pt;
+  }
+  .name {
+    font-size: 18.5pt;
+    font-weight: 700;
+    color: #1e3a8a;
+    letter-spacing: -0.02em;
+    line-height: 1.06;
+  }
+  .tagline {
+    font-size: 8.4pt;
+    color: #475569;
+    font-weight: 500;
+    margin-top: 1.5pt;
+  }
+  .contact-grid {
+    display: grid;
+    grid-template-columns: auto auto;
+    column-gap: 12pt;
+    row-gap: 1pt;
+    font-size: 8.2pt;
+    text-align: right;
+    color: #334155;
+  }
+  .contact-grid .label {
+    font-weight: 600;
+    color: #0f172a;
+  }
+
+  /* Section headings */
+  section {
+    margin-bottom: 5.2pt;
+  }
+  section:last-child {
+    margin-bottom: 0;
+  }
+  .section-title {
+    font-size: 9pt;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #1e3a8a;
+    border-bottom: 0.85pt solid #cbd5e1;
+    padding-bottom: 1.2pt;
+    margin-bottom: 3pt;
+  }
+
+  /* Skills */
+  .skills-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 8.3pt;
+  }
+  .skills-table td {
+    padding: 0.8pt 0;
+    vertical-align: top;
+  }
+  .skills-table td.cat {
+    width: 34mm;
+    font-weight: 700;
+    color: #0f172a;
+    padding-right: 6pt;
+    white-space: nowrap;
+  }
+  .skills-table td.val {
+    color: #334155;
+  }
+
+  /* Entries */
+  .entry {
+    margin-bottom: 4pt;
+  }
+  .entry:last-child {
+    margin-bottom: 0;
+  }
+  .entry-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8pt;
+  }
+  .entry-title {
+    font-size: 8.7pt;
+    font-weight: 700;
+    color: #0f172a;
+  }
+  .entry-title .sep {
+    color: #94a3b8;
+    font-weight: 400;
+    margin: 0 3pt;
+  }
+  .entry-title a {
+    font-weight: 600;
+    font-size: 8.1pt;
+  }
+  .entry-subtitle {
+    font-size: 8.2pt;
+    font-style: italic;
+    color: #475569;
+    margin-top: 0.3pt;
+  }
+  .entry-meta {
+    font-size: 8.1pt;
+    color: #334155;
+    font-weight: 500;
+    white-space: nowrap;
+    text-align: right;
+  }
+  ul.bullets {
+    margin: 1.5pt 0 0 12pt;
+    padding: 0;
+  }
+  ul.bullets li {
+    font-size: 8.25pt;
+    color: #1e293b;
+    margin-bottom: 1pt;
+    line-height: 1.24;
+  }
+  ul.bullets li:last-child {
+    margin-bottom: 0;
+  }
+  .tech-line {
+    font-size: 8.1pt;
+    color: #334155;
+    margin-top: 1pt;
+  }
+  .tech-line strong {
+    color: #0f172a;
+  }
+
+  /* Certs list */
+  .cert-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-size: 8.3pt;
+    padding: 0.9pt 0;
+  }
+  .cert-row .cert-name::before {
+    content: "• ";
+    color: #1e3a8a;
+    font-weight: 700;
+  }
+  .cert-row .cert-name strong {
+    color: #0f172a;
+  }
+  .cert-row .cert-issuer {
+    color: #475569;
+  }
+
+  /* Education */
+  .edu-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 2.5pt;
+  }
+  .edu-row:last-child {
+    margin-bottom: 0;
+  }
+  .edu-left .school {
+    font-weight: 700;
+    color: #0f172a;
+    font-size: 8.55pt;
+  }
+  .edu-left .degree {
+    font-size: 8.2pt;
+    color: #334155;
+    font-style: italic;
+  }
+  .edu-right {
+    text-align: right;
+    font-size: 8.1pt;
+    color: #334155;
+    white-space: nowrap;
+  }
+  .edu-right .loc {
+    font-weight: 600;
+    color: #0f172a;
+  }
+  .edu-right .date {
+    font-style: italic;
+    color: #475569;
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <header class="header">
+    <div>
+      <div class="name">Gajanan Bidwai</div>
+      <div class="tagline">Data Analytics &amp; ML &bull; Big Data &bull; Backend Development</div>
+    </div>
+    <div class="contact-grid">
+      <div><span class="label">Email:</span> <a href="mailto:gbidwai19@gmail.com">gbidwai19@gmail.com</a></div>
+      <div><span class="label">Mobile:</span> +91-7775018550</div>
+      <div><span class="label">LinkedIn:</span> <a href="https://linkedin.com/in/gajanan19">linkedin.com/in/gajanan19</a></div>
+      <div><span class="label">GitHub:</span> <a href="https://github.com/Gajanan1904">github.com/Gajanan1904</a></div>
+    </div>
+  </header>
+
+  <!-- SKILLS -->
+  <section>
+    <h2 class="section-title">Technical Skills</h2>
+    <table class="skills-table">
+      <tr>
+        <td class="cat">Programming:</td>
+        <td class="val">Python, C++, Java, C, SQL</td>
+      </tr>
+      <tr>
+        <td class="cat">Data Analytics &amp; ML:</td>
+        <td class="val">Power BI, Tableau, Pandas, Scikit-learn, XGBoost, EDA, Statistical Analysis</td>
+      </tr>
+      <tr>
+        <td class="cat">Big Data Technologies:</td>
+        <td class="val">Apache Spark, PySpark, Hadoop, Apache Hive, Apache Cassandra</td>
+      </tr>
+      <tr>
+        <td class="cat">Databases &amp; Tools:</td>
+        <td class="val">PostgreSQL, MySQL, SQLite, Git, GitHub, Swagger, MS Project, Jira, Scrum</td>
+      </tr>
+      <tr>
+        <td class="cat">Backend Development:</td>
+        <td class="val">Django, Django REST Framework, REST APIs, JWT Authentication</td>
+      </tr>
+      <tr>
+        <td class="cat">Soft Skills:</td>
+        <td class="val">Analytical Thinking, Problem-Solving, Communication, Teamwork, Leadership, Adaptability</td>
+      </tr>
+    </table>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section>
+    <h2 class="section-title">Experience</h2>
+    <div class="entry">
+      <div class="entry-header">
+        <div class="entry-title">Department of Student Organization, LPU</div>
+        <div class="entry-meta">Sep 2023 &ndash; Jan 2026</div>
+      </div>
+      <div class="entry-subtitle">Data &amp; Operation Executive</div>
+      <ul class="bullets">
+        <li>Managed and maintained organizational records, ensuring accuracy and structured data organization.</li>
+        <li>Performed data cleaning, validation, and analysis to maintain data quality and consistency.</li>
+        <li>Prepared reports for 100+ members using Excel and SQL, maintaining <strong>96% data accuracy</strong>.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section>
+    <h2 class="section-title">Projects</h2>
+
+    <div class="entry">
+      <div class="entry-header">
+        <div class="entry-title">
+          CivicPulse &ndash; Urban Civic Intelligence &amp; Predictive Analytics
+          <span class="sep">|</span><a href="https://github.com/Gajanan1904">GitHub</a>
+        </div>
+        <div class="entry-meta">Nov 2026 &ndash; Present</div>
+      </div>
+      <ul class="bullets">
+        <li>Analyzed <strong>25,000+ civic complaints</strong> using PySpark and Spark SQL to identify category, ward, and time-based trends.</li>
+        <li>Performed data cleaning and exploratory analysis to examine complaint distribution and status patterns.</li>
+        <li>Applied PySpark MLlib classification, regression, and K-Means clustering on complaint status and monthly volumes.</li>
+        <li>Visualized complaint trends and status patterns through interactive Power BI dashboards.</li>
+      </ul>
+      <div class="tech-line"><strong>Tech:</strong> Python, PySpark, Spark SQL, PySpark MLlib, Power BI</div>
+    </div>
+
+    <div class="entry">
+      <div class="entry-header">
+        <div class="entry-title">
+          RepoLens &ndash; Code Intelligence Engine
+          <span class="sep">|</span><a href="https://github.com/Gajanan1904/RepoLens-AI-Powered-Codebase-Knowledge-Engine-">GitHub</a>
+          <span class="sep">|</span><a href="https://repo-lens-ai-powered-codebase-knowl.vercel.app/">Live Demo</a>
+        </div>
+        <div class="entry-meta">Jul 2026 &ndash; Oct 2026</div>
+      </div>
+      <ul class="bullets">
+        <li>Designed an AI-powered platform for automated GitHub repository and ZIP project analysis.</li>
+        <li>Engineered code intelligence using Tree-sitter AST parsing to extract project structure, dependencies, and architecture.</li>
+        <li>Leveraged semantic search, RAG, and Gemini API to deliver repository-aware question answering.</li>
+        <li>Implemented secure backend services using Django, PostgreSQL, JWT Authentication, and Docker.</li>
+      </ul>
+      <div class="tech-line"><strong>Tech:</strong> Python, Django, PostgreSQL, Tree-sitter, pgvector, RAG, Gemini API, JWT Authentication, Docker</div>
+    </div>
+
+    <div class="entry">
+      <div class="entry-header">
+        <div class="entry-title">
+          Employee_Hub &ndash; AI-Enabled Workforce Management Platform
+          <span class="sep">|</span><a href="https://github.com/Gajanan1904/AI-Powered-Employee-Management-System">GitHub</a>
+          <span class="sep">|</span><a href="https://ai-powered-employee-management-syst.vercel.app/login">Live Demo</a>
+        </div>
+        <div class="entry-meta">May 2026 &ndash; Jul 2026</div>
+      </div>
+      <ul class="bullets">
+        <li>Developed a full-stack employee management system with attendance, rewards, and performance modules.</li>
+        <li>Built secure REST APIs using Django REST Framework and PostgreSQL with Swagger documentation.</li>
+        <li>Integrated a Random Forest model to predict employee performance and support data-driven decisions.</li>
+        <li>Generated workforce insights through analytics dashboards and automated reporting.</li>
+      </ul>
+      <div class="tech-line"><strong>Tech:</strong> Python, Scikit-learn, Pandas, Django, PostgreSQL, JWT Authentication, Swagger</div>
+    </div>
+
+    <div class="entry">
+      <div class="entry-header">
+        <div class="entry-title">
+          Data Driven Churn Prediction Analysis
+          <span class="sep">|</span><a href="https://github.com/Gajanan1904/Churn_Prediction_Analysis_ML">GitHub</a>
+        </div>
+        <div class="entry-meta">Jun 2025 &ndash; Jul 2025</div>
+      </div>
+      <ul class="bullets">
+        <li>Analyzed customer and employee attrition data using Python, SQL, and Power BI to uncover retention drivers.</li>
+        <li>Optimized an XGBoost classifier through feature engineering, achieving <strong>92% accuracy</strong> and reducing manual analysis by <strong>60%</strong>.</li>
+      </ul>
+      <div class="tech-line"><strong>Tech:</strong> Python, XGBoost, Pandas, Scikit-learn, SQL, Power BI</div>
+    </div>
+  </section>
+
+  <!-- TRAINING -->
+  <section>
+    <h2 class="section-title">Training</h2>
+    <div class="entry">
+      <div class="entry-header">
+        <div class="entry-title">
+          From Data to Insights: A Hands-On Approach to Data Science
+          <span class="sep">|</span><span style="font-weight: 500; color: #334155;">Skill Development LPU</span>
+        </div>
+        <div class="entry-meta">Jun 2025 &ndash; Jul 2025</div>
+      </div>
+      <ul class="bullets">
+        <li>Completed hands-on data science training at LPU&rsquo;s Centre for Professional Enhancement, securing an <strong>A grade</strong>.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- CERTIFICATES -->
+  <section>
+    <h2 class="section-title">Certificates</h2>
+    <div class="cert-row">
+      <span class="cert-name"><strong>Oracle Cloud Infrastructure Certified AI Foundations Associate</strong> <span class="cert-issuer">| Oracle</span></span>
+      <span class="entry-meta">Jul 2026</span>
+    </div>
+    <div class="cert-row">
+      <span class="cert-name"><strong>Oracle Data Platform 2025 Certified Foundations Associate</strong> <span class="cert-issuer">| Oracle</span></span>
+      <span class="entry-meta">May 2026</span>
+    </div>
+    <div class="cert-row">
+      <span class="cert-name"><strong>Cloud Computing and Architecture</strong> <span class="cert-issuer">| NPTEL</span></span>
+      <span class="entry-meta">Oct 2024</span>
+    </div>
+  </section>
+
+  <!-- ACHIEVEMENTS -->
+  <section>
+    <h2 class="section-title">Achievements</h2>
+    <div class="entry">
+      <div class="entry-header">
+        <div class="entry-title">Qualified GATE 2026 (Computer Science &amp; Information Technology)</div>
+        <div class="entry-meta">Mar 2026</div>
+      </div>
+      <ul class="bullets">
+        <li>Qualified GATE 2026, demonstrating strong computer science fundamentals and analytical thinking.</li>
+      </ul>
+    </div>
+    <div class="entry">
+      <div class="entry-header">
+        <div class="entry-title">Winner &ndash; HACK-IOT 2024 Hackathon, Lovely Professional University</div>
+        <div class="entry-meta">Feb 2024</div>
+      </div>
+      <ul class="bullets">
+        <li>Secured 1st Position among <strong>450+ participating teams</strong> by developing an innovative EdTech platform.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section>
+    <h2 class="section-title">Education</h2>
+    <div class="edu-row">
+      <div class="edu-left">
+        <div class="school">Lovely Professional University</div>
+        <div class="degree">Bachelor of Technology &ndash; Computer Science and Engineering; CGPA: 7.57</div>
+      </div>
+      <div class="edu-right">
+        <div class="loc">Phagwara, Punjab</div>
+        <div class="date">Aug 2023 &ndash; Present</div>
+      </div>
+    </div>
+    <div class="edu-row">
+      <div class="edu-left">
+        <div class="school">Swa. Sawarkar Higher Secondary School</div>
+        <div class="degree">Intermediate; Percentage: 88.00%</div>
+      </div>
+      <div class="edu-right">
+        <div class="loc">Parbhani, Maharashtra</div>
+        <div class="date">Jun 2021 &ndash; May 2022</div>
+      </div>
+    </div>
+    <div class="edu-row">
+      <div class="edu-left">
+        <div class="school">Aurobindo Aksharjyoti School</div>
+        <div class="degree">Matriculation; Percentage: 90.20%</div>
+      </div>
+      <div class="edu-right">
+        <div class="loc">Parbhani, Maharashtra</div>
+        <div class="date">Jun 2019 &ndash; May 2020</div>
+      </div>
+    </div>
+  </section>
+
+</div>
+</body>
+</html>
